@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tur 3D Rumah Nogotirto</title>
+<meta name="claude:search" content="Tur 3D interior 360 derajat sebuah rumah dua lantai bergaya klasik. Pengunjung menggeser layar untuk melihat sekeliling tiap ruangan, mengetuk lingkaran panah untuk berjalan keluar masuk ruangan, atau memilih ruangan dari daftar per lantai. Mirip virtual tour properti atau room tour panorama.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+<style>
+/* VOICE: calm, architectural, the rooms do the talking
+   IDEA: an estate agent's walk-through: step from room to room through the doors
+   PICTURE: the 360 room view fills the first screen
+   COLOUR and TYPE: warm stone and charcoal with one brass accent; Manrope
+   LAYOUT: slim header, viewer, room list by floor, one small note */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#141413);--ink:light-dark(#1f1e1b,#ece8e1);--mute:light-dark(#6b675f,#a39d92);--line:light-dark(#dcd7cd,#2e2c28);--chip:light-dark(#ffffff,#1f1e1c);--acc:#9a7442}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:14px max(4vw,14px) 10px}
+h1{margin:0;font-size:22px;line-height:1.1;font-weight:700}
+.sub{color:var(--mute);font-size:14px}
+#pano{position:relative;width:100%;height:clamp(340px,calc(100svh - 190px),900px);background:#111}
+</style>
+<header><h1>Tur 3D interior</h1><span class="sub">Rumah tinggal 2 lantai · Nogotirto, Gamping</span></header>
+<div id="pano" role="region" aria-label="Tampilan 360 derajat ruangan"></div>
+<style>
+.rooms{padding:12px max(4vw,14px) 6px;display:grid;gap:10px}
+.fl{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-bottom:4px}
+.fl b{flex:none;font-size:13px;color:var(--mute);font-weight:600;width:64px}
+.fl button{flex:none;font:600 14px/1 Manrope,system-ui,sans-serif;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:12px 15px;min-height:44px;cursor:pointer}
+.fl button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fl button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{padding:4px max(4vw,14px) 22px;color:var(--mute);font-size:13px;max-width:70ch;margin:0}
+.pnlm-hotspot.pnlm-scene{width:34px;height:34px;border-radius:50%;background-color:rgba(255,255,255,.92);box-shadow:0 0 0 3px rgba(154,116,66,.85),0 4px 14px rgba(0,0,0,.35)}
+.pnlm-tooltip span{font:600 13px Manrope,system-ui,sans-serif}
+</style>
+<nav class="rooms" id="rooms" aria-label="Pilih ruangan"></nav>
+<p class="note">Geser untuk melihat sekeliling, ketuk lingkaran panah untuk berjalan ke ruangan berikutnya, cubit atau scroll untuk zoom. Gambar adalah render ilustrasi dari model kerja (draf), bukan foto.</p>
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+<script>
+{
+const SC={"foyer": {"title": "Foyer & tangga", "floor": 1, "panorama": "pano/foyer.jpg", "type": "equirectangular", "yaw": 163.1, "pitch": -4, "hfov": 105, "hotSpots": [{"pitch": -14.6, "yaw": 162.3, "type": "scene", "text": "Ruang tamu (void)", "sceneId": "tamu", "targetYaw": "sameAzimuth"}, {"pitch": -8.2, "yaw": 117.2, "type": "scene", "text": "Mushola", "sceneId": "mush", "targetYaw": "sameAzimuth"}, {"pitch": 32.9, "yaw": 93.4, "type": "scene", "text": "R. keluarga (dekat tangga)", "sceneId": "selasar", "targetYaw": "sameAzimuth"}]}, "tamu": {"title": "Ruang tamu (void)", "floor": 1, "panorama": "pano/tamu.jpg", "type": "equirectangular", "yaw": -177.1, "pitch": -4, "hfov": 105, "hotSpots": [{"pitch": -12.4, "yaw": -17.1, "type": "scene", "text": "Foyer & tangga", "sceneId": "foyer", "targetYaw": "sameAzimuth"}, {"pitch": -11.5, "yaw": 78.3, "type": "scene", "text": "Mushola", "sceneId": "mush", "targetYaw": "sameAzimuth"}, {"pitch": -7.2, "yaw": 117.6, "type": "scene", "text": "Dapur & ruang makan", "sceneId": "makan", "targetYaw": "sameAzimuth"}, {"pitch": -7.1, "yaw": 147.3, "type": "scene", "text": "Teras belakang", "sceneId": "teras", "targetYaw": "sameAzimuth"}]}, "mush": {"title": "Mushola", "floor": 1, "panorama": "pano/mush.jpg", "type": "equirectangular", "yaw": 0.0, "pitch": -4, "hfov": 105, "hotSpots": [{"pitch": -18.6, "yaw": -51.8, "type": "scene", "text": "Foyer & tangga", "sceneId": "foyer", "targetYaw": "sameAzimuth"}, {"pitch": -16.1, "yaw": 144.8, "type": "scene", "text": "Dapur & ruang makan", "sceneId": "makan", "targetYaw": "sameAzimuth"}]}, "makan": {"title": "Dapur & ruang makan", "floor": 1, "panorama": "pano/makan.jpg", "type": "equirectangular", "yaw": 56.1, "pitch": -4, "hfov": 105, "hotSpots": [{"pitch": -8.8, "yaw": -32.9, "type": "scene", "text": "Mushola", "sceneId": "mush", "targetYaw": "sameAzimuth"}, {"pitch": -6.4, "yaw": -68.7, "type": "scene", "text": "Ruang tamu (void)", "sceneId": "tamu", "targetYaw": "sameAzimuth"}, {"pitch": -11.0, "yaw": -103.1, "type": "scene", "text": "Teras belakang", "sceneId": "teras", "targetYaw": "sameAzimuth"}, {"pitch": -9.7, "yaw": -11.5, "type": "scene", "text": "Kamar tamu", "sceneId": "tidurtamu", "targetYaw": "sameAzimuth"}]}, "tidurtamu": {"title": "Kamar tamu", "floor": 1, "panorama": "pano/tidurtamu.jpg", "type": "equirectangular", "yaw": 72.3, "pitch": -4, "hfov": 105, "hotSpots": [{"pitch": -47.5, "yaw": 180.0, "type": "scene", "text": "Dapur & ruang makan", "sceneId": "makan", "targetYaw": "sameAzimuth"}]}, "teras": {"title": "Teras belakang", "floor": 1, "panorama": "pano/teras.jpg", "type": "equirectangular", "yaw": 168.7, "pitch": -4, "hfov": 105, "hotSpots": [{"pitch": -14.3, "yaw": 12.3, "type": "scene", "text": "Ruang tamu (void)", "sceneId": "tamu", "targetYaw": "sameAzimuth"}, {"pitch": -12.2, "yaw": -148.0, "type": "scene", "text": "Jakuzi", "sceneId": "jakuzi", "targetYaw": "sameAzimuth"}]}, "jakuzi": {"title": "Jakuzi", "floor": 1, "panorama": "pano/jakuzi.jpg", "type": "equirectangular", "yaw": 85.3, "pitch": -4, "hfov": 105, "hotSpots": [{"pitch": -11.7, "yaw": 73.0, "type": "scene", "text": "Teras belakang", "sceneId": "teras", "targetYaw": "sameAzimuth"}]}, "selasar": {"title": "R. keluarga (dekat tangga)", "floor": 2, "panorama": "pano/selasar.jpg", "type": "equirectangular", "yaw": -179.2, "pitch": -4, "hfov": 105, "hotSpots": [{"pitch": -45.8, "yaw": -61.2, "type": "scene", "text": "Foyer & tangga", "sceneId": "foyer", "targetYaw": "sameAzimuth"}, {"pitch": -10.4, "yaw": 28.2, "type": "scene", "text": "Office", "sceneId": "office", "targetYaw": "sameAzimuth"}, {"pitch": -21.0, "yaw": 83.9, "type": "scene", "text": "Kamar anak 3", "sceneId": "anak3", "targetYaw": "sameAzimuth"}, {"pitch": -18.7, "yaw": 119.2, "type": "scene", "text": "Kamar utama", "sceneId": "tidurutama", "targetYaw": "sameAzimuth"}, {"pitch": -9.9, "yaw": 6.4, "type": "scene", "text": "Balkon depan", "sceneId": "balkondepan", "targetYaw": "sameAzimuth"}, {"pitch": -8.0, "yaw": -178.8, "type": "scene", "text": "R. keluarga (TV & balkon)", "sceneId": "keluarga", "targetYaw": "sameAzimuth"}]}, "balkondepan": {"title": "Balkon depan", "floor": 2, "panorama": "pano/balkondepan.jpg", "type": "equirectangular", "yaw": 0.0, "pitch": -4, "hfov": 105, "hotSpots": [{"pitch": -9.9, "yaw": -163.3, "type": "scene", "text": "R. keluarga (dekat tangga)", "sceneId": "selasar", "targetYaw": "sameAzimuth"}]}, "keluarga": {"title": "R. keluarga (TV & balkon)", "floor": 2, "panorama": "pano/keluarga.jpg", "type": "equirectangular", "yaw": 40.0, "pitch": -4, "hfov": 105, "hotSpots": [{"pitch": -7.5, "yaw": 1.3, "type": "scene", "text": "R. keluarga (dekat tangga)", "sceneId": "selasar", "targetYaw": "sameAzimuth"}, {"pitch": -41.7, "yaw": -138.0, "type": "scene", "text": "Balkon belakang", "sceneId": "balkonblk", "targetYaw": "sameAzimuth"}, {"pitch": -11.8, "yaw": -70.1, "type": "scene", "text": "Kamar anak 2", "sceneId": "anak2", "targetYaw": "sameAzimuth"}, {"pitch": -12.5, "yaw": -90.8, "type": "scene", "text": "Kamar anak 1", "sceneId": "anak1", "targetYaw": "sameAzimuth"}, {"pitch": -24.8, "yaw": 112.6, "type": "scene", "text": "Area servis", "sceneId": "servis", "targetYaw": "sameAzimuth"}]}, "balkonblk": {"title": "Balkon belakang", "floor": 2, "panorama": "pano/balkonblk.jpg", "type": "equirectangular", "yaw": -161.6, "pitch": -4, "hfov": 105, "hotSpots": [{"pitch": -49.4, "yaw": -29.1, "type": "scene", "text": "R. keluarga (TV & balkon)", "sceneId": "keluarga", "targetYaw": "sameAzimuth"}]}, "servis": {"title": "Area servis", "floor": 2, "panorama": "pano/servis.jpg", "type": "equirectangular", "yaw": -105.3, "pitch": -4, "hfov": 105, "hotSpots": [{"pitch": -34.9, "yaw": -35.5, "type": "scene", "text": "R. keluarga (TV & balkon)", "sceneId": "keluarga", "targetYaw": "sameAzimuth"}]}, "tidurutama": {"title": "Kamar utama", "floor": 2, "panorama": "pano/tidurutama.jpg", "type": "equirectangular", "yaw": 120.7, "pitch": -4, "hfov": 105, "hotSpots": [{"pitch": -43.9, "yaw": -84.5, "type": "scene", "text": "R. keluarga (dekat tangga)", "sceneId": "selasar", "targetYaw": "sameAzimuth"}]}, "anak1": {"title": "Kamar anak 1", "floor": 2, "panorama": "pano/anak1.jpg", "type": "equirectangular", "yaw": -108.7, "pitch": -4, "hfov": 105, "hotSpots": [{"pitch": -54.4, "yaw": 0.0, "type": "scene", "text": "R. keluarga (TV & balkon)", "sceneId": "keluarga", "targetYaw": "sameAzimuth"}]}, "anak2": {"title": "Kamar anak 2", "floor": 2, "panorama": "pano/anak2.jpg", "type": "equirectangular", "yaw": -58.8, "pitch": -4, "hfov": 105, "hotSpots": [{"pitch": -53.1, "yaw": 92.5, "type": "scene", "text": "R. keluarga (TV & balkon)", "sceneId": "keluarga", "targetYaw": "sameAzimuth"}]}, "anak3": {"title": "Kamar anak 3", "floor": 2, "panorama": "pano/anak3.jpg", "type": "equirectangular", "yaw": 59.0, "pitch": -4, "hfov": 105, "hotSpots": [{"pitch": -49.1, "yaw": -92.2, "type": "scene", "text": "R. keluarga (dekat tangga)", "sceneId": "selasar", "targetYaw": "sameAzimuth"}]}, "office": {"title": "Office", "floor": 2, "panorama": "pano/office.jpg", "type": "equirectangular", "yaw": 24.2, "pitch": -4, "hfov": 105, "hotSpots": [{"pitch": -49.1, "yaw": -92.2, "type": "scene", "text": "R. keluarga (dekat tangga)", "sceneId": "selasar", "targetYaw": "sameAzimuth"}]}};
+const ids=Object.keys(SC);
+const h0=location.hash.slice(1);
+const start=(h0 in SC)?h0:(SC.foyer?'foyer':ids[0]);
+const scenes={};
+for(const id of ids){const s=SC[id];scenes[id]={title:s.title,type:'equirectangular',panorama:s.panorama,yaw:s.yaw,pitch:s.pitch,hfov:s.hfov,hotSpots:s.hotSpots}}
+const v=pannellum.viewer('pano',{default:{firstScene:start,sceneFadeDuration:700,autoLoad:true,minHfov:50,maxHfov:120,showFullscreenCtrl:true},scenes});
+const nav=document.getElementById('rooms');
+const FL={1:'Lantai 1',2:'Lantai 2'};
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+nav.innerHTML=[1,2].map(f=>'<div class="fl"><b>'+FL[f]+'</b>'+ids.filter(id=>SC[id].floor===f).map(id=>'<button type="button" data-id="'+esc(id)+'">'+esc(SC[id].title)+'</button>').join('')+'</div>').join('');
+let first=true;
+function mark(id){
+  for(const b of nav.querySelectorAll('button')){const on=b.dataset.id===id;b.setAttribute('aria-current',on);if(on&&!first)b.scrollIntoView({block:'nearest',inline:'nearest'})}
+  first=false;
+  try{history.replaceState(null,'','#'+id)}catch(e){}
+}
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.id!==v.getScene())v.loadScene(b.dataset.id)});
+v.on('scenechange',id=>mark(id));
+mark(start);
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id in SC&&id!==v.getScene())v.loadScene(id)});
+}
+</script>
+</body>
+</html>
